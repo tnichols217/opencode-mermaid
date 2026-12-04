@@ -8511,6 +8511,16 @@ function supportsGraphics(context) {
   );
   return resolveImageRenderProtocol("auto", renderer.capabilities, hasResolution) !== "blocks";
 }
+function pngSize(png) {
+  if (png.length < 24 || png[0] !== 137 || png[1] !== 80 || png[2] !== 78 || png[3] !== 71) {
+    return { width: 1, height: 1 };
+  }
+  const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
+  return {
+    width: Math.max(1, view.getUint32(16)),
+    height: Math.max(1, view.getUint32(20))
+  };
+}
 var MermaidSvgBlockRenderable = class extends BoxRenderable {
   constructor(context, options) {
     super(context.renderer, {
@@ -8529,20 +8539,30 @@ var MermaidSvgBlockRenderable = class extends BoxRenderable {
       bg: options.bg,
       fg: options.fg,
       width: options.width
-    }).then((png) => {
+    }).then(async (png) => {
       if (this.isDestroyed) return;
+      const { width, height } = pngSize(png);
+      const columns = typeof this.width === "number" && this.width > 0 ? this.width : 80;
+      const rows = Math.max(1, Math.ceil(columns * height / width / 2));
       const image = new ImageRenderable(context.renderer, {
         source: png,
         fit: "fit",
-        protocol: options.protocol
+        protocol: options.protocol,
+        width: "100%",
+        height: rows
       });
       if (options.protocol === "auto" && image.effectiveProtocol === "blocks") {
         image.destroy();
         return;
       }
+      this.add(image);
+      await image.loadPromise;
+      if (this.isDestroyed) return;
+      this.height = rows;
       this.remove(fallback);
       fallback.destroy();
-      this.add(image);
+      image.visible = true;
+      this.invalidateIntrinsicSize();
       this.requestRender();
     }).catch(() => {
     });

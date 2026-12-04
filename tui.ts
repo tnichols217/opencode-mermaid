@@ -114,6 +114,23 @@ interface MermaidSvgBlockOptions {
   protocol: "auto" | "kitty";
 }
 
+function pngSize(png: Uint8Array): { width: number; height: number } {
+  if (
+    png.length < 24 ||
+    png[0] !== 0x89 ||
+    png[1] !== 0x50 ||
+    png[2] !== 0x4e ||
+    png[3] !== 0x47
+  ) {
+    return { width: 1, height: 1 };
+  }
+  const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
+  return {
+    width: Math.max(1, view.getUint32(16)),
+    height: Math.max(1, view.getUint32(20)),
+  };
+}
+
 /**
  * Shows the ASCII rendering immediately, then swaps it for the rasterized SVG
  * when terminal graphics are available. If rasterization fails, the ASCII
@@ -140,13 +157,19 @@ class MermaidSvgBlockRenderable extends BoxRenderable {
       fg: options.fg,
       width: options.width,
     })
-      .then((png) => {
+      .then(async (png) => {
         if (this.isDestroyed) return;
 
+        const { width, height } = pngSize(png);
+        const columns =
+          typeof this.width === "number" && this.width > 0 ? this.width : 80;
+        const rows = Math.max(1, Math.ceil((columns * height) / width / 2));
         const image = new ImageRenderable(context.renderer, {
           source: png,
           fit: "fit",
           protocol: options.protocol,
+          width: "100%",
+          height: rows,
         });
 
         if (
@@ -157,9 +180,16 @@ class MermaidSvgBlockRenderable extends BoxRenderable {
           return;
         }
 
+        this.add(image);
+        await image.loadPromise;
+
+        if (this.isDestroyed) return;
+
+        this.height = rows;
         this.remove(fallback);
         fallback.destroy();
-        this.add(image);
+        image.visible = true;
+        this.invalidateIntrinsicSize();
         this.requestRender();
       })
       .catch(() => {
