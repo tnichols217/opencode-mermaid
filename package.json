@@ -9,7 +9,8 @@
     "./tui": "./dist/tui.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "fonts"
   ],
   "keywords": [
     "opencode",
@@ -30,7 +31,6 @@
     "url": "git+https://github.com/tnichols217/opencode-mermaid.git"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
     "@resvg/resvg-js": "^2.6.2"
   },
   "peerDependencies": {

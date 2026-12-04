@@ -77,21 +77,21 @@ var require_dagre = __commonJS({
           return o;
         }
         return r;
-      })())({ 1: [function(require3, module3, exports3) {
+      })())({ 1: [function(require2, module3, exports3) {
         module3.exports = {
-          graphlib: require3("@dagrejs/graphlib"),
-          layout: require3("./lib/layout"),
-          debug: require3("./lib/debug"),
+          graphlib: require2("@dagrejs/graphlib"),
+          layout: require2("./lib/layout"),
+          debug: require2("./lib/debug"),
           util: {
-            time: require3("./lib/util").time,
-            notime: require3("./lib/util").notime
+            time: require2("./lib/util").time,
+            notime: require2("./lib/util").notime
           },
-          version: require3("./lib/version")
+          version: require2("./lib/version")
         };
-      }, { "./lib/debug": 6, "./lib/layout": 8, "./lib/util": 27, "./lib/version": 28, "@dagrejs/graphlib": 29 }], 2: [function(require3, module3, exports3) {
+      }, { "./lib/debug": 6, "./lib/layout": 8, "./lib/util": 27, "./lib/version": 28, "@dagrejs/graphlib": 29 }], 2: [function(require2, module3, exports3) {
         "use strict";
-        let greedyFAS = require3("./greedy-fas");
-        let uniqueId = require3("./util").uniqueId;
+        let greedyFAS = require2("./greedy-fas");
+        let uniqueId = require2("./util").uniqueId;
         module3.exports = {
           run,
           undo
@@ -145,8 +145,8 @@ var require_dagre = __commonJS({
             }
           });
         }
-      }, { "./greedy-fas": 7, "./util": 27 }], 3: [function(require3, module3, exports3) {
-        let util = require3("./util");
+      }, { "./greedy-fas": 7, "./util": 27 }], 3: [function(require2, module3, exports3) {
+        let util = require2("./util");
         module3.exports = addBorderSegments;
         function addBorderSegments(g) {
           function dfs(v) {
@@ -176,7 +176,7 @@ var require_dagre = __commonJS({
             g.setEdge(prev, curr, { weight: 1 });
           }
         }
-      }, { "./util": 27 }], 4: [function(require3, module3, exports3) {
+      }, { "./util": 27 }], 4: [function(require2, module3, exports3) {
         "use strict";
         module3.exports = {
           adjust,
@@ -235,7 +235,7 @@ var require_dagre = __commonJS({
           attrs.x = attrs.y;
           attrs.y = x;
         }
-      }, {}], 5: [function(require3, module3, exports3) {
+      }, {}], 5: [function(require2, module3, exports3) {
         class List {
           constructor() {
             let sentinel = {};
@@ -283,9 +283,9 @@ var require_dagre = __commonJS({
           }
         }
         module3.exports = List;
-      }, {}], 6: [function(require3, module3, exports3) {
-        let util = require3("./util");
-        let Graph = require3("@dagrejs/graphlib").Graph;
+      }, {}], 6: [function(require2, module3, exports3) {
+        let util = require2("./util");
+        let Graph = require2("@dagrejs/graphlib").Graph;
         module3.exports = {
           debugOrdering
         };
@@ -307,9 +307,9 @@ var require_dagre = __commonJS({
           });
           return h;
         }
-      }, { "./util": 27, "@dagrejs/graphlib": 29 }], 7: [function(require3, module3, exports3) {
-        let Graph = require3("@dagrejs/graphlib").Graph;
-        let List = require3("./data/list");
+      }, { "./util": 27, "@dagrejs/graphlib": 29 }], 7: [function(require2, module3, exports3) {
+        let Graph = require2("@dagrejs/graphlib").Graph;
+        let List = require2("./data/list");
         module3.exports = greedyFAS;
         let DEFAULT_WEIGHT_FN = () => 1;
         function greedyFAS(g, weightFn) {
@@ -403,21 +403,21 @@ var require_dagre = __commonJS({
           }
           return range2;
         }
-      }, { "./data/list": 5, "@dagrejs/graphlib": 29 }], 8: [function(require3, module3, exports3) {
+      }, { "./data/list": 5, "@dagrejs/graphlib": 29 }], 8: [function(require2, module3, exports3) {
         "use strict";
-        let acyclic = require3("./acyclic");
-        let normalize = require3("./normalize");
-        let rank = require3("./rank");
-        let normalizeRanks = require3("./util").normalizeRanks;
-        let parentDummyChains = require3("./parent-dummy-chains");
-        let removeEmptyRanks = require3("./util").removeEmptyRanks;
-        let nestingGraph = require3("./nesting-graph");
-        let addBorderSegments = require3("./add-border-segments");
-        let coordinateSystem = require3("./coordinate-system");
-        let order = require3("./order");
-        let position = require3("./position");
-        let util = require3("./util");
-        let Graph = require3("@dagrejs/graphlib").Graph;
+        let acyclic = require2("./acyclic");
+        let normalize = require2("./normalize");
+        let rank = require2("./rank");
+        let normalizeRanks = require2("./util").normalizeRanks;
+        let parentDummyChains = require2("./parent-dummy-chains");
+        let removeEmptyRanks = require2("./util").removeEmptyRanks;
+        let nestingGraph = require2("./nesting-graph");
+        let addBorderSegments = require2("./add-border-segments");
+        let coordinateSystem = require2("./coordinate-system");
+        let order = require2("./order");
+        let position = require2("./position");
+        let util = require2("./util");
+        let Graph = require2("@dagrejs/graphlib").Graph;
         module3.exports = layout;
         function layout(g, opts) {
           let time = opts && opts.debugTiming ? util.time : util.notime;
@@ -758,8 +758,8 @@ var require_dagre = __commonJS({
           }
           return newAttrs;
         }
-      }, { "./acyclic": 2, "./add-border-segments": 3, "./coordinate-system": 4, "./nesting-graph": 9, "./normalize": 10, "./order": 15, "./parent-dummy-chains": 20, "./position": 22, "./rank": 24, "./util": 27, "@dagrejs/graphlib": 29 }], 9: [function(require3, module3, exports3) {
-        let util = require3("./util");
+      }, { "./acyclic": 2, "./add-border-segments": 3, "./coordinate-system": 4, "./nesting-graph": 9, "./normalize": 10, "./order": 15, "./parent-dummy-chains": 20, "./position": 22, "./rank": 24, "./util": 27, "@dagrejs/graphlib": 29 }], 9: [function(require2, module3, exports3) {
+        let util = require2("./util");
         module3.exports = {
           run,
           cleanup
@@ -839,9 +839,9 @@ var require_dagre = __commonJS({
             }
           });
         }
-      }, { "./util": 27 }], 10: [function(require3, module3, exports3) {
+      }, { "./util": 27 }], 10: [function(require2, module3, exports3) {
         "use strict";
-        let util = require3("./util");
+        let util = require2("./util");
         module3.exports = {
           run,
           undo
@@ -906,7 +906,7 @@ var require_dagre = __commonJS({
             }
           });
         }
-      }, { "./util": 27 }], 11: [function(require3, module3, exports3) {
+      }, { "./util": 27 }], 11: [function(require2, module3, exports3) {
         module3.exports = addSubgraphConstraints;
         function addSubgraphConstraints(g, cg, vs) {
           let prev = {}, rootPrev;
@@ -929,7 +929,7 @@ var require_dagre = __commonJS({
             }
           });
         }
-      }, {}], 12: [function(require3, module3, exports3) {
+      }, {}], 12: [function(require2, module3, exports3) {
         module3.exports = barycenter;
         function barycenter(g, movable = []) {
           return movable.map((v) => {
@@ -952,9 +952,9 @@ var require_dagre = __commonJS({
             }
           });
         }
-      }, {}], 13: [function(require3, module3, exports3) {
-        let Graph = require3("@dagrejs/graphlib").Graph;
-        let util = require3("../util");
+      }, {}], 13: [function(require2, module3, exports3) {
+        let Graph = require2("@dagrejs/graphlib").Graph;
+        let util = require2("../util");
         module3.exports = buildLayerGraph;
         function buildLayerGraph(g, rank, relationship, nodesWithRank) {
           if (!nodesWithRank) {
@@ -985,9 +985,9 @@ var require_dagre = __commonJS({
           while (g.hasNode(v = util.uniqueId("_root"))) ;
           return v;
         }
-      }, { "../util": 27, "@dagrejs/graphlib": 29 }], 14: [function(require3, module3, exports3) {
+      }, { "../util": 27, "@dagrejs/graphlib": 29 }], 14: [function(require2, module3, exports3) {
         "use strict";
-        let zipObject = require3("../util").zipObject;
+        let zipObject = require2("../util").zipObject;
         module3.exports = crossCount;
         function crossCount(g, layering) {
           let cc = 0;
@@ -1024,15 +1024,15 @@ var require_dagre = __commonJS({
           });
           return cc;
         }
-      }, { "../util": 27 }], 15: [function(require3, module3, exports3) {
+      }, { "../util": 27 }], 15: [function(require2, module3, exports3) {
         "use strict";
-        let initOrder = require3("./init-order");
-        let crossCount = require3("./cross-count");
-        let sortSubgraph = require3("./sort-subgraph");
-        let buildLayerGraph = require3("./build-layer-graph");
-        let addSubgraphConstraints = require3("./add-subgraph-constraints");
-        let Graph = require3("@dagrejs/graphlib").Graph;
-        let util = require3("../util");
+        let initOrder = require2("./init-order");
+        let crossCount = require2("./cross-count");
+        let sortSubgraph = require2("./sort-subgraph");
+        let buildLayerGraph = require2("./build-layer-graph");
+        let addSubgraphConstraints = require2("./add-subgraph-constraints");
+        let Graph = require2("@dagrejs/graphlib").Graph;
+        let util = require2("../util");
         module3.exports = order;
         function order(g, opts) {
           if (opts && typeof opts.customOrder === "function") {
@@ -1095,9 +1095,9 @@ var require_dagre = __commonJS({
         function assignOrder(g, layering) {
           Object.values(layering).forEach((layer) => layer.forEach((v, i) => g.node(v).order = i));
         }
-      }, { "../util": 27, "./add-subgraph-constraints": 11, "./build-layer-graph": 13, "./cross-count": 14, "./init-order": 16, "./sort-subgraph": 18, "@dagrejs/graphlib": 29 }], 16: [function(require3, module3, exports3) {
+      }, { "../util": 27, "./add-subgraph-constraints": 11, "./build-layer-graph": 13, "./cross-count": 14, "./init-order": 16, "./sort-subgraph": 18, "@dagrejs/graphlib": 29 }], 16: [function(require2, module3, exports3) {
         "use strict";
-        let util = require3("../util");
+        let util = require2("../util");
         module3.exports = initOrder;
         function initOrder(g) {
           let visited = {};
@@ -1116,9 +1116,9 @@ var require_dagre = __commonJS({
           orderedVs.forEach(dfs);
           return layers;
         }
-      }, { "../util": 27 }], 17: [function(require3, module3, exports3) {
+      }, { "../util": 27 }], 17: [function(require2, module3, exports3) {
         "use strict";
-        let util = require3("../util");
+        let util = require2("../util");
         module3.exports = resolveConflicts;
         function resolveConflicts(entries, cg) {
           let mappedEntries = {};
@@ -1193,10 +1193,10 @@ var require_dagre = __commonJS({
           target.i = Math.min(source.i, target.i);
           source.merged = true;
         }
-      }, { "../util": 27 }], 18: [function(require3, module3, exports3) {
-        let barycenter = require3("./barycenter");
-        let resolveConflicts = require3("./resolve-conflicts");
-        let sort = require3("./sort");
+      }, { "../util": 27 }], 18: [function(require2, module3, exports3) {
+        let barycenter = require2("./barycenter");
+        let resolveConflicts = require2("./resolve-conflicts");
+        let sort = require2("./sort");
         module3.exports = sortSubgraph;
         function sortSubgraph(g, v, cg, biasRight) {
           let movable = g.children(v);
@@ -1253,8 +1253,8 @@ var require_dagre = __commonJS({
             target.weight = other.weight;
           }
         }
-      }, { "./barycenter": 12, "./resolve-conflicts": 17, "./sort": 19 }], 19: [function(require3, module3, exports3) {
-        let util = require3("../util");
+      }, { "./barycenter": 12, "./resolve-conflicts": 17, "./sort": 19 }], 19: [function(require2, module3, exports3) {
+        let util = require2("../util");
         module3.exports = sort;
         function sort(entries, biasRight) {
           let parts = util.partition(entries, (entry) => {
@@ -1296,7 +1296,7 @@ var require_dagre = __commonJS({
             return !bias ? entryV.i - entryW.i : entryW.i - entryV.i;
           };
         }
-      }, { "../util": 27 }], 20: [function(require3, module3, exports3) {
+      }, { "../util": 27 }], 20: [function(require2, module3, exports3) {
         module3.exports = parentDummyChains;
         function parentDummyChains(g) {
           let postorderNums = postorder(g);
@@ -1360,10 +1360,10 @@ var require_dagre = __commonJS({
           g.children().forEach(dfs);
           return result;
         }
-      }, {}], 21: [function(require3, module3, exports3) {
+      }, {}], 21: [function(require2, module3, exports3) {
         "use strict";
-        let Graph = require3("@dagrejs/graphlib").Graph;
-        let util = require3("../util");
+        let Graph = require2("@dagrejs/graphlib").Graph;
+        let util = require2("../util");
         module3.exports = {
           positionX,
           findType1Conflicts,
@@ -1663,10 +1663,10 @@ var require_dagre = __commonJS({
         function width(g, v) {
           return g.node(v).width;
         }
-      }, { "../util": 27, "@dagrejs/graphlib": 29 }], 22: [function(require3, module3, exports3) {
+      }, { "../util": 27, "@dagrejs/graphlib": 29 }], 22: [function(require2, module3, exports3) {
         "use strict";
-        let util = require3("../util");
-        let positionX = require3("./bk").positionX;
+        let util = require2("../util");
+        let positionX = require2("./bk").positionX;
         module3.exports = position;
         function position(g) {
           g = util.asNonCompoundGraph(g);
@@ -1690,10 +1690,10 @@ var require_dagre = __commonJS({
             prevY += maxHeight + rankSep;
           });
         }
-      }, { "../util": 27, "./bk": 21 }], 23: [function(require3, module3, exports3) {
+      }, { "../util": 27, "./bk": 21 }], 23: [function(require2, module3, exports3) {
         "use strict";
-        var Graph = require3("@dagrejs/graphlib").Graph;
-        var slack = require3("./util").slack;
+        var Graph = require2("@dagrejs/graphlib").Graph;
+        var slack = require2("./util").slack;
         module3.exports = feasibleTree;
         function feasibleTree(g) {
           var t = new Graph({ directed: false });
@@ -1738,12 +1738,12 @@ var require_dagre = __commonJS({
         function shiftRanks(t, g, delta) {
           t.nodes().forEach((v) => g.node(v).rank += delta);
         }
-      }, { "./util": 26, "@dagrejs/graphlib": 29 }], 24: [function(require3, module3, exports3) {
+      }, { "./util": 26, "@dagrejs/graphlib": 29 }], 24: [function(require2, module3, exports3) {
         "use strict";
-        var rankUtil = require3("./util");
+        var rankUtil = require2("./util");
         var longestPath = rankUtil.longestPath;
-        var feasibleTree = require3("./feasible-tree");
-        var networkSimplex = require3("./network-simplex");
+        var feasibleTree = require2("./feasible-tree");
+        var networkSimplex = require2("./network-simplex");
         module3.exports = rank;
         function rank(g) {
           var ranker = g.graph().ranker;
@@ -1774,14 +1774,14 @@ var require_dagre = __commonJS({
         function networkSimplexRanker(g) {
           networkSimplex(g);
         }
-      }, { "./feasible-tree": 23, "./network-simplex": 25, "./util": 26 }], 25: [function(require3, module3, exports3) {
+      }, { "./feasible-tree": 23, "./network-simplex": 25, "./util": 26 }], 25: [function(require2, module3, exports3) {
         "use strict";
-        var feasibleTree = require3("./feasible-tree");
-        var slack = require3("./util").slack;
-        var initRank = require3("./util").longestPath;
-        var preorder = require3("@dagrejs/graphlib").alg.preorder;
-        var postorder = require3("@dagrejs/graphlib").alg.postorder;
-        var simplify = require3("../util").simplify;
+        var feasibleTree = require2("./feasible-tree");
+        var slack = require2("./util").slack;
+        var initRank = require2("./util").longestPath;
+        var preorder = require2("@dagrejs/graphlib").alg.preorder;
+        var postorder = require2("@dagrejs/graphlib").alg.postorder;
+        var simplify = require2("../util").simplify;
         module3.exports = networkSimplex;
         networkSimplex.initLowLimValues = initLowLimValues;
         networkSimplex.initCutValues = initCutValues;
@@ -1915,9 +1915,9 @@ var require_dagre = __commonJS({
         function isDescendant(tree, vLabel, rootLabel) {
           return rootLabel.low <= vLabel.lim && vLabel.lim <= rootLabel.lim;
         }
-      }, { "../util": 27, "./feasible-tree": 23, "./util": 26, "@dagrejs/graphlib": 29 }], 26: [function(require3, module3, exports3) {
+      }, { "../util": 27, "./feasible-tree": 23, "./util": 26, "@dagrejs/graphlib": 29 }], 26: [function(require2, module3, exports3) {
         "use strict";
-        const { applyWithChunking } = require3("../util");
+        const { applyWithChunking } = require2("../util");
         module3.exports = {
           longestPath,
           slack
@@ -1947,9 +1947,9 @@ var require_dagre = __commonJS({
         function slack(g, e) {
           return g.node(e.w).rank - g.node(e.v).rank - g.edge(e).minlen;
         }
-      }, { "../util": 27 }], 27: [function(require3, module3, exports3) {
+      }, { "../util": 27 }], 27: [function(require2, module3, exports3) {
         "use strict";
-        let Graph = require3("@dagrejs/graphlib").Graph;
+        let Graph = require2("@dagrejs/graphlib").Graph;
         module3.exports = {
           addBorderNode,
           addDummyNode,
@@ -2206,17 +2206,17 @@ var require_dagre = __commonJS({
             return acc;
           }, {});
         }
-      }, { "@dagrejs/graphlib": 29 }], 28: [function(require3, module3, exports3) {
+      }, { "@dagrejs/graphlib": 29 }], 28: [function(require2, module3, exports3) {
         module3.exports = "1.1.8";
-      }, {}], 29: [function(require3, module3, exports3) {
-        var lib = require3("./lib");
+      }, {}], 29: [function(require2, module3, exports3) {
+        var lib = require2("./lib");
         module3.exports = {
           Graph: lib.Graph,
-          json: require3("./lib/json"),
-          alg: require3("./lib/alg"),
+          json: require2("./lib/json"),
+          alg: require2("./lib/alg"),
           version: lib.version
         };
-      }, { "./lib": 45, "./lib/alg": 36, "./lib/json": 46 }], 30: [function(require3, module3, exports3) {
+      }, { "./lib": 45, "./lib/alg": 36, "./lib/json": 46 }], 30: [function(require2, module3, exports3) {
         module3.exports = components;
         function components(g) {
           var visited = {};
@@ -2238,7 +2238,7 @@ var require_dagre = __commonJS({
           });
           return cmpts;
         }
-      }, {}], 31: [function(require3, module3, exports3) {
+      }, {}], 31: [function(require2, module3, exports3) {
         module3.exports = dfs;
         function dfs(g, vs, order) {
           if (!Array.isArray(vs)) {
@@ -2289,8 +2289,8 @@ var require_dagre = __commonJS({
           }
           return array;
         }
-      }, {}], 32: [function(require3, module3, exports3) {
-        var dijkstra = require3("./dijkstra");
+      }, {}], 32: [function(require2, module3, exports3) {
+        var dijkstra = require2("./dijkstra");
         module3.exports = dijkstraAll;
         function dijkstraAll(g, weightFunc, edgeFunc) {
           return g.nodes().reduce(function(acc, v) {
@@ -2298,8 +2298,8 @@ var require_dagre = __commonJS({
             return acc;
           }, {});
         }
-      }, { "./dijkstra": 33 }], 33: [function(require3, module3, exports3) {
-        var PriorityQueue = require3("../data/priority-queue");
+      }, { "./dijkstra": 33 }], 33: [function(require2, module3, exports3) {
+        var PriorityQueue = require2("../data/priority-queue");
         module3.exports = dijkstra;
         var DEFAULT_WEIGHT_FUNC = () => 1;
         function dijkstra(g, source, weightFn, edgeFn) {
@@ -2345,15 +2345,15 @@ var require_dagre = __commonJS({
           }
           return results;
         }
-      }, { "../data/priority-queue": 43 }], 34: [function(require3, module3, exports3) {
-        var tarjan = require3("./tarjan");
+      }, { "../data/priority-queue": 43 }], 34: [function(require2, module3, exports3) {
+        var tarjan = require2("./tarjan");
         module3.exports = findCycles;
         function findCycles(g) {
           return tarjan(g).filter(function(cmpt) {
             return cmpt.length > 1 || cmpt.length === 1 && g.hasEdge(cmpt[0], cmpt[0]);
           });
         }
-      }, { "./tarjan": 41 }], 35: [function(require3, module3, exports3) {
+      }, { "./tarjan": 41 }], 35: [function(require2, module3, exports3) {
         module3.exports = floydWarshall;
         var DEFAULT_WEIGHT_FUNC = () => 1;
         function floydWarshall(g, weightFn, edgeFn) {
@@ -2400,22 +2400,22 @@ var require_dagre = __commonJS({
           });
           return results;
         }
-      }, {}], 36: [function(require3, module3, exports3) {
+      }, {}], 36: [function(require2, module3, exports3) {
         module3.exports = {
-          components: require3("./components"),
-          dijkstra: require3("./dijkstra"),
-          dijkstraAll: require3("./dijkstra-all"),
-          findCycles: require3("./find-cycles"),
-          floydWarshall: require3("./floyd-warshall"),
-          isAcyclic: require3("./is-acyclic"),
-          postorder: require3("./postorder"),
-          preorder: require3("./preorder"),
-          prim: require3("./prim"),
-          tarjan: require3("./tarjan"),
-          topsort: require3("./topsort")
+          components: require2("./components"),
+          dijkstra: require2("./dijkstra"),
+          dijkstraAll: require2("./dijkstra-all"),
+          findCycles: require2("./find-cycles"),
+          floydWarshall: require2("./floyd-warshall"),
+          isAcyclic: require2("./is-acyclic"),
+          postorder: require2("./postorder"),
+          preorder: require2("./preorder"),
+          prim: require2("./prim"),
+          tarjan: require2("./tarjan"),
+          topsort: require2("./topsort")
         };
-      }, { "./components": 30, "./dijkstra": 33, "./dijkstra-all": 32, "./find-cycles": 34, "./floyd-warshall": 35, "./is-acyclic": 37, "./postorder": 38, "./preorder": 39, "./prim": 40, "./tarjan": 41, "./topsort": 42 }], 37: [function(require3, module3, exports3) {
-        var topsort = require3("./topsort");
+      }, { "./components": 30, "./dijkstra": 33, "./dijkstra-all": 32, "./find-cycles": 34, "./floyd-warshall": 35, "./is-acyclic": 37, "./postorder": 38, "./preorder": 39, "./prim": 40, "./tarjan": 41, "./topsort": 42 }], 37: [function(require2, module3, exports3) {
+        var topsort = require2("./topsort");
         module3.exports = isAcyclic;
         function isAcyclic(g) {
           try {
@@ -2428,21 +2428,21 @@ var require_dagre = __commonJS({
           }
           return true;
         }
-      }, { "./topsort": 42 }], 38: [function(require3, module3, exports3) {
-        var dfs = require3("./dfs");
+      }, { "./topsort": 42 }], 38: [function(require2, module3, exports3) {
+        var dfs = require2("./dfs");
         module3.exports = postorder;
         function postorder(g, vs) {
           return dfs(g, vs, "post");
         }
-      }, { "./dfs": 31 }], 39: [function(require3, module3, exports3) {
-        var dfs = require3("./dfs");
+      }, { "./dfs": 31 }], 39: [function(require2, module3, exports3) {
+        var dfs = require2("./dfs");
         module3.exports = preorder;
         function preorder(g, vs) {
           return dfs(g, vs, "pre");
         }
-      }, { "./dfs": 31 }], 40: [function(require3, module3, exports3) {
-        var Graph = require3("../graph");
-        var PriorityQueue = require3("../data/priority-queue");
+      }, { "./dfs": 31 }], 40: [function(require2, module3, exports3) {
+        var Graph = require2("../graph");
+        var PriorityQueue = require2("../data/priority-queue");
         module3.exports = prim;
         function prim(g, weightFunc) {
           var result = new Graph();
@@ -2482,7 +2482,7 @@ var require_dagre = __commonJS({
           }
           return result;
         }
-      }, { "../data/priority-queue": 43, "../graph": 44 }], 41: [function(require3, module3, exports3) {
+      }, { "../data/priority-queue": 43, "../graph": 44 }], 41: [function(require2, module3, exports3) {
         module3.exports = tarjan;
         function tarjan(g) {
           var index = 0;
@@ -2522,7 +2522,7 @@ var require_dagre = __commonJS({
           });
           return results;
         }
-      }, {}], 42: [function(require3, module3, exports3) {
+      }, {}], 42: [function(require2, module3, exports3) {
         function topsort(g) {
           var visited = {};
           var stack = {};
@@ -2552,7 +2552,7 @@ var require_dagre = __commonJS({
         }
         module3.exports = topsort;
         topsort.CycleException = CycleException;
-      }, {}], 43: [function(require3, module3, exports3) {
+      }, {}], 43: [function(require2, module3, exports3) {
         class PriorityQueue {
           _arr = [];
           _keyIndices = {};
@@ -2685,7 +2685,7 @@ var require_dagre = __commonJS({
           }
         }
         module3.exports = PriorityQueue;
-      }, {}], 44: [function(require3, module3, exports3) {
+      }, {}], 44: [function(require2, module3, exports3) {
         "use strict";
         var DEFAULT_EDGE_NAME = "\0";
         var GRAPH_NODE = "\0";
@@ -3273,13 +3273,13 @@ var require_dagre = __commonJS({
           return edgeArgsToId(isDirected, edgeObj.v, edgeObj.w, edgeObj.name);
         }
         module3.exports = Graph;
-      }, {}], 45: [function(require3, module3, exports3) {
+      }, {}], 45: [function(require2, module3, exports3) {
         module3.exports = {
-          Graph: require3("./graph"),
-          version: require3("./version")
+          Graph: require2("./graph"),
+          version: require2("./version")
         };
-      }, { "./graph": 44, "./version": 47 }], 46: [function(require3, module3, exports3) {
-        var Graph = require3("./graph");
+      }, { "./graph": 44, "./version": 47 }], 46: [function(require2, module3, exports3) {
+        var Graph = require2("./graph");
         module3.exports = {
           write,
           read
@@ -3339,7 +3339,7 @@ var require_dagre = __commonJS({
           });
           return g;
         }
-      }, { "./graph": 44 }], 47: [function(require3, module3, exports3) {
+      }, { "./graph": 44 }], 47: [function(require2, module3, exports3) {
         module3.exports = "2.2.4";
       }, {}] }, {}, [1])(1);
     });
@@ -3356,7 +3356,8 @@ import {
 } from "@opentui/core";
 
 // render.ts
-import { createRequire } from "module";
+import { existsSync } from "fs";
+import { fileURLToPath } from "url";
 import { Resvg } from "@resvg/resvg-js";
 
 // node_modules/beautiful-mermaid/dist/index.js
@@ -8432,21 +8433,151 @@ async function renderMermaid(text, options = {}) {
 }
 
 // render.ts
-var require2 = createRequire(import.meta.url);
 var interFontPath;
 function interFontFile() {
-  interFontPath ??= require2.resolve("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
-  return interFontPath;
+  if (interFontPath) return interFontPath;
+  for (const url of [
+    new URL("./fonts/Inter.ttf", import.meta.url),
+    new URL("../fonts/Inter.ttf", import.meta.url)
+  ]) {
+    const file = fileURLToPath(url);
+    if (existsSync(file)) {
+      interFontPath = file;
+      return file;
+    }
+  }
+  throw new Error("Inter font file not found");
+}
+function parseColor(value, fallback) {
+  if (!value) return fallback;
+  const hex = value.trim().match(/^#([0-9a-f]{3,8})$/i)?.[1];
+  if (hex) {
+    const expand = (part) => part.length === 1 ? Number.parseInt(part + part, 16) : Number.parseInt(part, 16);
+    if (hex.length === 3 || hex.length === 4) {
+      return {
+        r: expand(hex[0]),
+        g: expand(hex[1]),
+        b: expand(hex[2])
+      };
+    }
+    if (hex.length === 6 || hex.length === 8) {
+      return {
+        r: expand(hex.slice(0, 2)),
+        g: expand(hex.slice(2, 4)),
+        b: expand(hex.slice(4, 6))
+      };
+    }
+  }
+  const rgb = value.trim().match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+  if (rgb) {
+    return {
+      r: Math.min(255, Number(rgb[1])),
+      g: Math.min(255, Number(rgb[2])),
+      b: Math.min(255, Number(rgb[3]))
+    };
+  }
+  return fallback;
+}
+function toHex({ r, g, b }) {
+  return `#${[r, g, b].map(
+    (value) => Math.max(0, Math.min(255, Math.round(value))).toString(16).padStart(2, "0")
+  ).join("")}`;
+}
+function mix(foreground, background, weight) {
+  const bg = parseColor(background, { r: 255, g: 255, b: 255 });
+  const fg = parseColor(foreground, { r: 39, g: 39, b: 42 });
+  return toHex({
+    r: fg.r * weight + bg.r * (1 - weight),
+    g: fg.g * weight + bg.g * (1 - weight),
+    b: fg.b * weight + bg.b * (1 - weight)
+  });
+}
+function replaceCssVars(input, variables) {
+  let output = "";
+  let offset = 0;
+  while (offset < input.length) {
+    const start = input.indexOf("var(", offset);
+    if (start === -1) {
+      output += input.slice(offset);
+      break;
+    }
+    output += input.slice(offset, start);
+    let depth = 0;
+    let end = start + 4;
+    for (; end < input.length; end++) {
+      const char = input[end];
+      if (char === "(") depth++;
+      else if (char === ")") {
+        if (depth === 0) break;
+        depth--;
+      }
+    }
+    const inside = input.slice(start + 4, end);
+    let comma = -1;
+    depth = 0;
+    for (let index = 0; index < inside.length; index++) {
+      const char = inside[index];
+      if (char === "(") depth++;
+      else if (char === ")") depth--;
+      else if (char === "," && depth === 0) {
+        comma = index;
+        break;
+      }
+    }
+    const name = (comma === -1 ? inside : inside.slice(0, comma)).trim();
+    const fallback = comma === -1 ? void 0 : inside.slice(comma + 1).trim();
+    output += variables[name] ?? (fallback ? replaceCssVars(fallback, variables) : void 0) ?? "currentColor";
+    offset = end + 1;
+  }
+  return output;
+}
+function inlineSvgColors(svg, colors) {
+  return replaceCssVars(svg, colors).replace(/@import[^;]+;/g, "");
+}
+function diagramColors(options) {
+  const bg = options.bg ?? "#ffffff";
+  const fg = options.fg ?? "#27272a";
+  return {
+    "--bg": bg,
+    "--fg": fg,
+    "--line": options.line ?? mix(fg, bg, 0.3),
+    "--accent": options.accent ?? mix(fg, bg, 0.5),
+    "--muted": options.muted ?? mix(fg, bg, 0.6),
+    "--surface": options.surface ?? mix(fg, bg, 0.03),
+    "--border": options.border ?? mix(fg, bg, 0.2),
+    "--_text": fg,
+    "--_text-sec": options.muted ?? mix(fg, bg, 0.6),
+    "--_text-muted": options.muted ?? mix(fg, bg, 0.6),
+    "--_text-faint": mix(fg, bg, 0.25),
+    "--_line": options.line ?? mix(fg, bg, 0.3),
+    "--_arrow": options.accent ?? mix(fg, bg, 0.5),
+    "--_node-fill": options.surface ?? mix(fg, bg, 0.03),
+    "--_node-stroke": options.border ?? mix(fg, bg, 0.2),
+    "--_group-fill": bg,
+    "--_group-hdr": mix(fg, bg, 0.05),
+    "--_inner-stroke": mix(fg, bg, 0.12),
+    "--_key-badge": mix(fg, bg, 0.1)
+  };
 }
 function renderMermaidAsciiBlock(code, options = {}) {
   return renderMermaidAscii(code, options).trimEnd();
 }
 async function renderMermaidPng(code, options = {}) {
   const { width = 1600, ...svgOptions } = options;
-  const svg = await renderMermaid(code, svgOptions);
-  const resvg = new Resvg(svg, {
+  const colors = diagramColors(options);
+  const svg = await renderMermaid(code, {
+    ...svgOptions,
+    bg: colors["--bg"],
+    fg: colors["--fg"],
+    line: colors["--line"],
+    accent: colors["--accent"],
+    muted: colors["--muted"],
+    surface: colors["--surface"],
+    border: colors["--border"]
+  });
+  const resvg = new Resvg(inlineSvgColors(svg, colors), {
     fitTo: { mode: "width", value: width },
-    background: svgOptions.bg ?? "#ffffff",
+    background: colors["--bg"],
     font: {
       loadSystemFonts: false,
       fontFiles: [interFontFile()],

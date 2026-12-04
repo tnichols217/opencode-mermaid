@@ -12,6 +12,7 @@ buildNpmPackage {
     fileset = lib.fileset.unions [
       ../LICENSE
       ../README.md
+      ../fonts
       ../index.test.ts
       ../index.ts
       ../package-lock.json
@@ -25,7 +26,7 @@ buildNpmPackage {
 
   inherit nodejs;
 
-  npmDepsHash = "sha256-TyHFgRyCBXrHXnziLLexvat4UWQE45XOrulwH7CH08s=";
+  npmDepsHash = "sha256-Qk5ccc2s7errOOHJmEgfGrEkWtOcTIWe0bJBqemw/oQ=";
   npmBuildScript = "build";
 
   doCheck = true;
