@@ -13,5 +13,11 @@
     "declaration": true,
     "types": ["node"]
   },
-  "include": ["index.ts", "index.test.ts", "tsup.config.ts"]
+  "include": [
+    "index.ts",
+    "render.ts",
+    "tui.ts",
+    "index.test.ts",
+    "tsup.config.ts"
+  ]
 }

@@ -1,11 +1,12 @@
 {
   "name": "@goupdate3/opencode-mermaid",
-  "version": "0.2.0",
-  "description": "OpenCode V2 plugin — render Mermaid diagrams inline in chat as SVG with collapsible source view",
+  "version": "0.3.0",
+  "description": "OpenCode V2 plugin that renders Mermaid code blocks inline as SVG or ASCII",
   "type": "module",
   "main": "dist/index.js",
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./dist/index.js",
+    "./tui": "./dist/tui.js"
   },
   "files": [
     "dist"
@@ -16,6 +17,8 @@
     "mermaid",
     "diagram",
     "svg",
+    "ascii",
+    "tui",
     "inline",
     "js",
     "mermaidjs",
@@ -26,14 +29,21 @@
     "type": "git",
     "url": "git+https://github.com/tnichols217/opencode-mermaid.git"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2"
+  },
   "peerDependencies": {
-    "@opencode/plugin": ">=2.3.0 <3"
+    "@opencode/plugin": ">=2.3.0 <3",
+    "@opentui/core": ">=0.9.4 <0.10.0",
+    "solid-js": ">=1.9.0"
   },
   "devDependencies": {
     "@opencode/plugin": "2.3.0",
+    "@opentui/core": "0.9.13",
     "@types/node": "^24.0.0",
     "beautiful-mermaid": "^0.1.3",
+    "solid-js": "^1.9.9",
     "tsup": "^8.5.1",
     "typescript": "^5"
   },

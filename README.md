@@ -1,17 +1,27 @@
 # opencode-mermaid
 
-OpenCode V2 plugin that renders Mermaid diagrams **inline in chat** as SVG images via the `render_mermaid` tool. No external browser tab and no ASCII approximations.
+OpenCode V2 plugin that renders fenced `mermaid` code blocks **inline in the terminal**. No tool call, no base64 data URL, and no separate browser tab.
 
-This fork ports the original V1 plugin to the OpenCode V2 plugin API.
+The model writes a normal Mermaid block:
+
+````markdown
+```mermaid
+graph TD
+  A --> B
+```
+````
+
+The TUI plugin detects the `mermaid` language and replaces the block with a rendered diagram.
 
 ---
 
 ## Requirements
 
 - OpenCode V2 (tested against `2.3.0`)
+- A terminal with Kitty graphics or SIXEL for SVG mode
 - Node.js 22.18 or newer for development
 
-The plugin performs local rendering only. It requires no API keys, environment variables, or network access at runtime.
+ASCII mode works in any terminal and needs no special graphics support. The plugin performs local rendering only and requires no API keys or network access at runtime.
 
 ---
 
@@ -42,15 +52,65 @@ Add the plugin to `~/.config/opencode/opencode.jsonc`:
 
 OpenCode watches its configuration and reloads plugins automatically. Use `/reload` if you want to force a reload.
 
-If you previously followed the V1 instructions, remove the old custom tool file `~/.config/opencode/tools/mermaid_diagram.ts`. The V2 plugin registers `render_mermaid` itself.
+If you previously followed the old V1 instructions, remove the custom tool file `~/.config/opencode/tools/mermaid_diagram.ts`. No tool file is needed anymore.
 
 ---
 
-## Usage
+## Render modes
 
-Ask for a diagram. The model calls `render_mermaid` with the Mermaid source, and the tool returns markdown containing an inline SVG image plus a collapsible source view.
+The plugin supports both SVG terminal graphics and portable ASCII/Unicode text.
 
-Supported diagram types:
+| Mode    | Behavior                                                               |
+| ------- | ---------------------------------------------------------------------- |
+| `auto`  | Use SVG graphics when the terminal supports Kitty or SIXEL, else ASCII |
+| `svg`   | Rasterize the Mermaid SVG and show it with terminal graphics           |
+| `ascii` | Render as Unicode box drawing (or pure ASCII with `useAscii`)          |
+
+The default is `auto`. If rasterization or graphics support is unavailable, the plugin keeps the ASCII rendering visible.
+
+### Configure the default mode
+
+Use the object form in `opencode.jsonc`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "/home/tev/Documents/projects/opencode-mermaid",
+      "options": {
+        "renderMode": "auto",
+      },
+    },
+  ],
+}
+```
+
+Available options:
+
+| Option             | Type                         | Default | Purpose                                       |
+| ------------------ | ---------------------------- | ------- | --------------------------------------------- |
+| `renderMode`       | `"auto" \| "svg" \| "ascii"` | `auto`  | Select SVG graphics or ASCII rendering        |
+| `useAscii`         | `boolean`                    | `false` | Use pure ASCII instead of Unicode box drawing |
+| `paddingX`         | `number`                     | `5`     | Horizontal spacing for ASCII diagrams         |
+| `paddingY`         | `number`                     | `5`     | Vertical spacing for ASCII diagrams           |
+| `boxBorderPadding` | `number`                     | `1`     | Padding inside ASCII node boxes               |
+| `svgWidth`         | `number`                     | `1600`  | Raster width before terminal scaling          |
+| `color`            | CSS color string             | theme   | Diagram foreground color                      |
+
+### Change the mode at runtime
+
+Run the command palette or slash command:
+
+```text
+/mermaid-render-mode
+```
+
+The selection is persisted in plugin storage and overrides the configured default until changed back to **Use configured default**.
+
+---
+
+## Supported diagrams
 
 | Type      | Syntax                                                     | Supported |
 | --------- | ---------------------------------------------------------- | --------- |
@@ -67,23 +127,23 @@ Unsupported or invalid diagrams fall back to the original fenced Mermaid block.
 
 ## How it works
 
-```text
-Model calls render_mermaid(code)
+````text
+Model writes a ```mermaid block
         |
         v
-beautiful-mermaid renders the diagram to SVG
+Server plugin tells the model to use fenced Mermaid blocks
         |
         v
-SVG becomes a base64 markdown image
+TUI plugin registers a Markdown code block renderer for "mermaid"
         |
-        v
-The tool returns the image plus a collapsible source block
-```
+        +--> ASCII mode: beautiful-mermaid renders Unicode/ASCII text
+        |
+        +--> SVG mode: beautiful-mermaid renders SVG
+                       -> Resvg rasterizes it to PNG
+                       -> OpenTUI displays it with Kitty graphics or SIXEL
+````
 
-The V2 plugin registers two things during `setup`:
-
-- A `context` session hook that tells the model to use `render_mermaid` instead of raw Mermaid fences.
-- A `render_mermaid` tool through `ctx.tool.transform`.
+The plugin no longer registers a `render_mermaid` tool.
 
 ---
 
@@ -91,8 +151,8 @@ The V2 plugin registers two things during `setup`:
 
 - Zero network requests during rendering.
 - No external CDN.
-- SVG is embedded as a data URL.
-- Source code is HTML-escaped before being placed in the collapsible block.
+- No base64 data URLs in messages.
+- SVG is rasterized locally with a bundled Inter font.
 
 ---
 
@@ -127,13 +187,13 @@ The package is built with `tsup`. `dist/` is committed so Git and local installs
 
 ---
 
-## Changes from 0.1.x
+## Changes from 0.2.x
 
-- Upgraded from the V1 `@opencode-ai/plugin` function export to the V2 `@opencode/plugin` `Plugin.define` API.
-- Replaced the V1 `tool()` map with a `ctx.tool.transform` registration.
-- Replaced `experimental.chat.system.transform` with the V2 `ctx.session.hook("context")` hook.
-- Removed the legacy `./tool` export; configure the package through `plugins` instead.
-- Added a Nix flake, reproducible npm lockfile, typechecking, and Node-based tests.
+- Removed the `render_mermaid` tool and the base64 image response.
+- Added a TUI Markdown code block renderer for fenced `mermaid` blocks.
+- Added SVG terminal rendering via Resvg and OpenTUI image graphics.
+- Added ASCII/Unicode rendering and automatic fallback.
+- Added the `renderMode` setting and `/mermaid-render-mode` command.
 
 ---
 

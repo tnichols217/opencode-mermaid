@@ -5,7 +5,7 @@
 }:
 buildNpmPackage {
   pname = "opencode-mermaid";
-  version = "0.2.0";
+  version = "0.3.0";
 
   src = lib.fileset.toSource {
     root = ../.;
@@ -16,14 +16,16 @@ buildNpmPackage {
       ../index.ts
       ../package-lock.json
       ../package.json
+      ../render.ts
       ../tsconfig.json
       ../tsup.config.ts
+      ../tui.ts
     ];
   };
 
   inherit nodejs;
 
-  npmDepsHash = "sha256-FLPsx+ezhPKkyBU5aUa+nDGkbQNWeA45wYUDYVRIf+g=";
+  npmDepsHash = "sha256-TyHFgRyCBXrHXnziLLexvat4UWQE45XOrulwH7CH08s=";
   npmBuildScript = "build";
 
   doCheck = true;
