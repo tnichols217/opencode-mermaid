@@ -146,7 +146,6 @@ class MermaidSvgBlockRenderable extends BoxRenderable {
     const fallback = new TextRenderable(context.renderer, {
       content: options.ascii,
       fg: options.fg,
-      bg: options.bg,
       wrapMode: "none",
       selectable: true,
     });
@@ -277,7 +276,6 @@ export default Plugin.define({
             return new TextRenderable(context.renderer, {
               content: ascii(),
               fg: foreground(),
-              bg: background(),
               wrapMode: "none",
               selectable: true,
             });

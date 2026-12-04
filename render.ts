@@ -205,10 +205,10 @@ export async function renderMermaidPng(
     muted: colors["--muted"],
     surface: colors["--surface"],
     border: colors["--border"],
+    transparent: true,
   });
   const resvg = new Resvg(inlineSvgColors(svg, colors), {
     fitTo: { mode: "width", value: width },
-    background: colors["--bg"],
     font: {
       loadSystemFonts: false,
       fontFiles: [interFontFile()],

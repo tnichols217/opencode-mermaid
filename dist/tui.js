@@ -8573,11 +8573,11 @@ async function renderMermaidPng(code, options = {}) {
     accent: colors["--accent"],
     muted: colors["--muted"],
     surface: colors["--surface"],
-    border: colors["--border"]
+    border: colors["--border"],
+    transparent: true
   });
   const resvg = new Resvg(inlineSvgColors(svg, colors), {
     fitTo: { mode: "width", value: width },
-    background: colors["--bg"],
     font: {
       loadSystemFonts: false,
       fontFiles: [interFontFile()],
@@ -8661,7 +8661,6 @@ var MermaidSvgBlockRenderable = class extends BoxRenderable {
     const fallback = new TextRenderable(context.renderer, {
       content: options.ascii,
       fg: options.fg,
-      bg: options.bg,
       wrapMode: "none",
       selectable: true
     });
@@ -8764,7 +8763,6 @@ var tui_default = Plugin.define({
             return new TextRenderable(context.renderer, {
               content: ascii(),
               fg: foreground(),
-              bg: background(),
               wrapMode: "none",
               selectable: true
             });
