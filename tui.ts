@@ -74,7 +74,21 @@ function colorString(value: unknown, fallback: string): string {
   return typeof value === "string" ? value : fallback;
 }
 
+function hasKittyGraphics(context: Context): boolean {
+  if (context.renderer.capabilities?.kitty_graphics) return true;
+
+  const env = process.env;
+  return Boolean(
+    env.KITTY_WINDOW_ID ||
+    env.KITTY_PID ||
+    env.TERM_PROGRAM === "kitty" ||
+    env.TERM?.includes("kitty"),
+  );
+}
+
 function supportsGraphics(context: Context): boolean {
+  if (hasKittyGraphics(context)) return true;
+
   const renderer = context.renderer;
   const hasResolution =
     (renderer.terminalWidth ?? 0) > 0 &&
@@ -97,6 +111,7 @@ interface MermaidSvgBlockOptions {
   fg: string;
   bg: string;
   width: number;
+  protocol: "auto" | "kitty";
 }
 
 /**
@@ -131,10 +146,13 @@ class MermaidSvgBlockRenderable extends BoxRenderable {
         const image = new ImageRenderable(context.renderer, {
           source: png,
           fit: "fit",
-          protocol: "auto",
+          protocol: options.protocol,
         });
 
-        if (image.effectiveProtocol === "blocks") {
+        if (
+          options.protocol === "auto" &&
+          image.effectiveProtocol === "blocks"
+        ) {
           image.destroy();
           return;
         }
@@ -245,6 +263,7 @@ export default Plugin.define({
             fg: foreground(),
             bg: background(),
             width: positiveInteger(context.options.svgWidth, 1600),
+            protocol: hasKittyGraphics(context) ? "kitty" : "auto",
           });
         } catch {
           return render.defaultRender();
