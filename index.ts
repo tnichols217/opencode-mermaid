@@ -1,9 +1,9 @@
-import { type Plugin, tool } from "@opencode-ai/plugin";
+import { Plugin } from "@opencode/plugin";
 import { renderMermaid } from "beautiful-mermaid";
 
 const MERMAID_BLOCK_RE = /```mermaid\r?\n([\s\S]*?)```/g;
 
-const SYSTEM_PROMPT = [
+export const SYSTEM_PROMPT = [
   "IMPORTANT Mermaid rendering instructions:",
   "You have a render_mermaid tool available. Use it to display diagrams.",
   "NEVER output raw ```mermaid code blocks in your response.",
@@ -15,31 +15,44 @@ const SYSTEM_PROMPT = [
   "The tool returns a rendered SVG diagram visible in chat.",
 ].join("\n");
 
-export const MermaidInlinePlugin: Plugin = async () => {
-  return {
-    "experimental.chat.system.transform": async (_input, output) => {
-      output.system.push(SYSTEM_PROMPT);
-    },
+export const MERMAID_TOOL_NAME = "render_mermaid";
 
-    tool: {
-      render_mermaid: tool({
-        description:
-          "Render a Mermaid.js diagram as an inline SVG image visible in chat. " +
-          "Call this tool INSTEAD of writing ```mermaid code blocks. " +
-          "The result is a rendered diagram the user can see.",
-        args: {
-          code: tool.schema
-            .string()
-            .describe("Raw Mermaid.js source code with \\n for line breaks"),
-        },
-        async execute(args) {
-          const result = await renderSingleBlock(args.code);
-          return { title: "Mermaid diagram", output: result };
-        },
-      }),
+export const MERMAID_TOOL = {
+  name: MERMAID_TOOL_NAME,
+  description:
+    "Render a Mermaid.js diagram as an inline SVG image visible in chat. " +
+    "Call this tool INSTEAD of writing ```mermaid code blocks. " +
+    "The result is a rendered diagram the user can see.",
+  input: {
+    type: "object",
+    properties: {
+      code: {
+        type: "string",
+        description: "Raw Mermaid.js source code with \\n for line breaks",
+      },
     },
-  };
-};
+    required: ["code"],
+    additionalProperties: false,
+  },
+  async execute(input: unknown) {
+    const { code } = input as { code: string };
+    const result = await renderSingleBlock(code);
+    return { content: result };
+  },
+} as const;
+
+export const MermaidInlinePlugin = Plugin.define({
+  id: "io.github.goupdate.opencode-mermaid",
+  async setup(ctx) {
+    await ctx.session.hook("context", (event) => {
+      event.system.push({ type: "text", text: SYSTEM_PROMPT });
+    });
+
+    await ctx.tool.transform((editor) => {
+      editor.add(MERMAID_TOOL);
+    });
+  },
+});
 
 export async function renderAllBlocks(text: string): Promise<string> {
   const blocks: { match: string; code: string }[] = [];
@@ -48,7 +61,9 @@ export async function renderAllBlocks(text: string): Promise<string> {
     blocks.push({ match: m[0], code: m[1].trim() });
   }
   if (blocks.length === 0) return text;
-  const rendered = await Promise.all(blocks.map((b) => renderSingleBlock(b.code)));
+  const rendered = await Promise.all(
+    blocks.map((b) => renderSingleBlock(b.code)),
+  );
   let i = 0;
   return text.replace(MERMAID_BLOCK_RE, () => rendered[i++]);
 }
@@ -83,5 +98,4 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export { tool };
 export default MermaidInlinePlugin;

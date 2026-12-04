@@ -1,3 +1,5 @@
 node_modules
-dist/
-publish.bat
+.direnv
+result
+result-*
+.DS_Store

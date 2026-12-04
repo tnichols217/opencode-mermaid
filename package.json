@@ -1,35 +1,51 @@
-﻿{
+{
   "name": "@goupdate3/opencode-mermaid",
-  "version": "0.1.14",
-  "description": "OpenCode plugin — render Mermaid diagrams inline in chat as SVG with collapsible source view",
+  "version": "0.2.0",
+  "description": "OpenCode V2 plugin — render Mermaid diagrams inline in chat as SVG with collapsible source view",
   "type": "module",
-"main": "dist/index.js",
+  "main": "dist/index.js",
   "exports": {
-    ".": "./dist/index.js",
-    "./tool": "./dist/tool.js"
+    ".": "./dist/index.js"
   },
-  "files": ["dist"],
-  "keywords": ["opencode", "opencode-plugin", "mermaid", "diagram", "svg", "inline", "js", "mermaidjs", "graph"],
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "mermaid",
+    "diagram",
+    "svg",
+    "inline",
+    "js",
+    "mermaidjs",
+    "graph"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/goupdate3/opencode-mermaid"
+    "url": "git+https://github.com/tnichols217/opencode-mermaid.git"
   },
-"dependencies": {},
+  "dependencies": {},
   "peerDependencies": {
-    "@opencode-ai/plugin": ">=0.13.7"
+    "@opencode/plugin": ">=2.3.0 <3"
   },
   "devDependencies": {
-    "@opencode-ai/plugin": "1.2.26",
-    "@types/bun": "latest",
+    "@opencode/plugin": "2.3.0",
+    "@types/node": "^24.0.0",
     "beautiful-mermaid": "^0.1.3",
     "tsup": "^8.5.1",
     "typescript": "^5"
   },
   "scripts": {
     "build": "tsup",
-    "prepublishOnly": "npm run build",
-    "test": "bun test",
-    "test:watch": "bun test --watch"
+    "test": "node --test index.test.ts",
+    "test:watch": "node --test --watch index.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }
