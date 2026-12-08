@@ -71,7 +71,21 @@ function modeTitle(mode: RenderMode): string {
 }
 
 function colorString(value: unknown, fallback: string): string {
-  return typeof value === "string" ? value : fallback;
+  if (typeof value === "string") return value;
+  if (
+    value &&
+    typeof value === "object" &&
+    "toInts" in value &&
+    typeof value.toInts === "function"
+  ) {
+    const [r, g, b, a] = value.toInts() as [number, number, number, number];
+    return a === 255
+      ? `#${[r, g, b]
+          .map((part) => part.toString(16).padStart(2, "0"))
+          .join("")}`
+      : `rgba(${r}, ${g}, ${b}, ${(a / 255).toFixed(3)})`;
+  }
+  return fallback;
 }
 
 function hasKittyGraphics(context: Context): boolean {

@@ -8629,7 +8629,12 @@ function modeTitle(mode) {
   return RENDER_MODE_OPTIONS.find((option) => option.value === mode)?.title ?? mode;
 }
 function colorString(value, fallback) {
-  return typeof value === "string" ? value : fallback;
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object" && "toInts" in value && typeof value.toInts === "function") {
+    const [r, g, b, a] = value.toInts();
+    return a === 255 ? `#${[r, g, b].map((part) => part.toString(16).padStart(2, "0")).join("")}` : `rgba(${r}, ${g}, ${b}, ${(a / 255).toFixed(3)})`;
+  }
+  return fallback;
 }
 function hasKittyGraphics(context) {
   if (context.renderer.capabilities?.kitty_graphics) return true;
