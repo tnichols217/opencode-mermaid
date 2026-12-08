@@ -8574,10 +8574,14 @@ async function renderMermaidPng(code, options = {}) {
     muted: colors["--muted"],
     surface: colors["--surface"],
     border: colors["--border"],
-    transparent: true
+    transparent: false
   });
   const resvg = new Resvg(inlineSvgColors(svg, colors), {
     fitTo: { mode: "width", value: width },
+    // Transparent image pixels expose the terminal default in Kitty/SIXEL,
+    // not the background OpenCode paints behind the message. Flatten onto the
+    // active theme background so inline images blend into the TUI.
+    background: colors["--bg"],
     font: {
       loadSystemFonts: false,
       fontFiles: [interFontFile()],
