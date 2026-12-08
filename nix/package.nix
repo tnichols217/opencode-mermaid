@@ -26,7 +26,7 @@ buildNpmPackage {
 
   inherit nodejs;
 
-  npmDepsHash = "sha256-Qk5ccc2s7errOOHJmEgfGrEkWtOcTIWe0bJBqemw/oQ=";
+  npmDepsHash = "sha256-l9PfblFNh53a8LqAtsUAxl6JUpX2rHW+CRvh7C5BRx0=";
   npmBuildScript = "build";
 
   doCheck = true;
